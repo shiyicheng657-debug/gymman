@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>会员录入</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/airline.css" />
+  <script src="js/login.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/modifyPassword.js"></script>
+</head>
+<body>
+<main class="container">
+  <div class="topbar">
+    <span id="userLabel"></span>
+    <button class="ghost-btn" onclick="logout()">退出登录</button>
+  </div>
+  <h1>会员信息录入</h1>
+  <p class="hint">录入会员基本信息、健身目标和身体状况，保存后写入数据库。</p>
+  <form id="memberForm" onsubmit="return submitMember()">
+    <input name="memberId" placeholder="会员ID，如 M1001" required />
+    <input name="name" placeholder="姓名" required />
+    <select name="gender"><option>男</option><option>女</option></select>
+    <input type="date" name="birthDate" />
+    <input name="phone" placeholder="联系电话" />
+    <input name="email" placeholder="电子邮箱" />
+    <input name="memberLevel" placeholder="会员等级" value="普通" />
+    <select name="memberStatus"><option>活跃</option><option>暂停</option><option>过期</option><option>注销</option></select>
+    <input name="emergencyContact" placeholder="紧急联系人" />
+    <input name="otherInfo" placeholder="健身目标 / 身体状况" />
+    <button type="submit">保存会员</button>
+  </form>
+  <p id="msg"></p>
+  <p><a id="homeLink" href="AdminHome.html">返回功能菜单</a></p>
+</main>
+<script>
+initProtectedPage(['admin']);
+</script>
+</body>
+</html>

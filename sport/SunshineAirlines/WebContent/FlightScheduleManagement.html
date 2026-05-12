@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>课程查询</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/airline.css" />
+  <script src="js/login.js"></script>
+  <script src="js/auth.js"></script>
+</head>
+<body>
+<main class="container">
+  <div class="topbar">
+    <span id="userLabel"></span>
+    <button class="ghost-btn" onclick="logout()">退出登录</button>
+  </div>
+  <h1>健身课程查询</h1>
+  <div class="toolbar">
+    <input id="keyword" placeholder="按课程名称查询" />
+    <select id="bookingStatus">
+      <option value="">全部预约状态</option>
+      <option value="已确认">已确认</option>
+      <option value="待确认">待确认</option>
+      <option value="取消">取消</option>
+    </select>
+    <button onclick="search()">查询</button>
+  </div>
+  <table>
+    <thead><tr><th>课程ID</th><th>名称</th><th>时间</th><th>地点</th><th>教练</th><th>价格</th><th>容量</th><th>已预约</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p><a id="homeLink" href="Login.html">返回功能菜单</a></p>
+</main>
+<script>
+function search(){
+  const kw = document.getElementById('keyword').value;
+  const bookingStatus = document.getElementById('bookingStatus').value;
+  getJson('course?keyword=' + encodeURIComponent(kw) + '&bookingStatus=' + encodeURIComponent(bookingStatus)).then(res=>{
+    if(!res.success) return;
+    document.getElementById('rows').innerHTML = res.data.map(c=>
+      `<tr><td>${c.courseId}</td><td>${c.courseName}</td><td>${c.courseTime}</td><td>${c.courseLocation||''}</td><td>${c.coachName||c.coachId}</td><td>${c.coursePrice}</td><td>${c.courseCapacity}</td><td>${c.bookedCount||0}</td></tr>`
+    ).join('');
+  });
+}
+initProtectedPage(['admin','member']).then(session => {
+  if (session) {
+    search();
+  }
+});
+</script>
+</body>
+</html>

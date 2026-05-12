@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>课程预约与取消</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/airline.css" />
+  <script src="js/login.js"></script>
+  <script src="js/auth.js"></script>
+</head>
+<body>
+<main class="container">
+  <div class="topbar">
+    <span id="userLabel"></span>
+    <button class="ghost-btn" onclick="logout()">退出登录</button>
+  </div>
+  <h1>课程预约与取消</h1>
+  <h3>预约课程</h3>
+  <div class="toolbar">
+    <input id="memberId" placeholder="会员ID" />
+    <input id="courseId" placeholder="课程ID" />
+    <button onclick="book()">提交预约</button>
+  </div>
+
+  <h3>预约记录查询</h3>
+  <div class="toolbar">
+    <input id="queryMemberId" placeholder="按会员ID筛选（可选）" />
+    <select id="queryStatus">
+      <option value="">全部状态</option>
+      <option value="已确认">已确认</option>
+      <option value="待确认">待确认</option>
+      <option value="取消">取消</option>
+    </select>
+    <button onclick="loadBookings()">查询预约记录</button>
+  </div>
+
+  <p id="msg"></p>
+  <table>
+    <thead><tr><th>预约ID</th><th>会员ID</th><th>课程ID</th><th>预约时间</th><th>状态</th><th>操作</th></tr></thead>
+    <tbody id="bookingRows"></tbody>
+  </table>
+  <p><a id="homeLink" href="Login.html">返回功能菜单</a></p>
+</main>
+<script>
+let currentRole = '';
+
+function book(){
+  postForm('booking',{action:'book',memberId:memberId.value,courseId:courseId.value})
+    .then(res=>{
+      msg.className = res.success ? 'msg' : 'err';
+      msg.innerText = res.message || '完成';
+      if(res.success) loadBookings();
+    });
+}
+function cancelBooking(bookingId){
+  postForm('booking',{action:'cancel',bookingId})
+    .then(res=>{
+      msg.className = res.success ? 'msg' : 'err';
+      msg.innerText = res.message || '完成';
+      loadBookings();
+    });
+}
+function confirmBooking(bookingId){
+  postForm('booking',{action:'confirm',bookingId})
+    .then(res=>{
+      msg.className = res.success ? 'msg' : 'err';
+      msg.innerText = res.message || '完成';
+      loadBookings();
+    });
+}
+function renderBookingActions(b){
+  const actions = [];
+  if(currentRole === 'admin' && b.bookingStatus === '待确认'){
+    actions.push(`<button class="small-btn" onclick="confirmBooking('${b.bookingId}')">确认预约</button>`);
+  }
+  if(b.bookingStatus !== '取消'){
+    actions.push(`<button class="small-btn danger-btn" onclick="cancelBooking('${b.bookingId}')">取消预约</button>`);
+  }
+  return actions.length ? `<div class="table-actions">${actions.join('')}</div>` : '已取消';
+}
+function loadBookings(){
+  const memberId = document.getElementById('queryMemberId').value;
+  const status = document.getElementById('queryStatus').value;
+  getJson('booking?memberId=' + encodeURIComponent(memberId) + '&bookingStatus=' + encodeURIComponent(status))
+    .then(res=>{
+      if(!res.success){
+        msg.className = 'err';
+        msg.innerText = res.message || '查询失败';
+        return;
+      }
+      document.getElementById('bookingRows').innerHTML = res.data.map(b=>
+        `<tr><td>${b.bookingId}</td><td>${b.memberId}</td><td>${b.courseId}</td><td>${b.bookingDate}</td><td>${b.bookingStatus}</td><td>${renderBookingActions(b)}</td></tr>`
+      ).join('');
+    });
+}
+initProtectedPage(['admin','member'], { bindMemberId: 'memberId', bindQueryMemberId: 'queryMemberId' }).then(session => {
+  if (session) {
+    currentRole = session.role;
+    loadBookings();
+  }
+});
+</script>
+</body>
+</html>

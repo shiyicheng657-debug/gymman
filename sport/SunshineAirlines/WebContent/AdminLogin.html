@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>管理员登录</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/airline.css" />
+  <script src="js/login.js"></script>
+  <script src="js/auth.js"></script>
+</head>
+<body>
+<main class="container auth-panel">
+  <h1>管理员登录</h1>
+  <p class="hint">演示账号：admin，密码：admin123。</p>
+  <form id="adminLoginForm" onsubmit="return submitAdminLogin(event)">
+    <input name="username" placeholder="管理员用户名" autocomplete="username" required />
+    <input type="password" name="password" placeholder="登录密码" autocomplete="current-password" required />
+    <button type="submit">进入管理后台</button>
+  </form>
+  <p id="msg"></p>
+  <p><a href="Login.html">返回身份选择</a></p>
+</main>
+</body>
+</html>

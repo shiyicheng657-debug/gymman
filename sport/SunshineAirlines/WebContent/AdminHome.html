@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>管理员菜单</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/airline.css" />
+  <script src="js/login.js"></script>
+  <script src="js/auth.js"></script>
+</head>
+<body>
+<main class="container">
+  <div class="topbar">
+    <span id="userLabel"></span>
+    <button class="ghost-btn" onclick="logout()">退出登录</button>
+  </div>
+  <h1>管理员功能菜单</h1>
+  <p class="hint">集中管理会员资料、课程查询和预约记录。</p>
+  <div class="menu card-menu">
+    <a class="menu-card" href="AddUser.html">会员信息录入</a>
+    <a class="menu-card" href="UserManagement.html">会员信息浏览与删除</a>
+    <a class="menu-card" href="FlightScheduleManagement.html">课程信息查询</a>
+    <a class="menu-card" href="TicketStatistics.html">预约记录查询与处理</a>
+  </div>
+</main>
+<script>
+initProtectedPage(['admin']);
+</script>
+</body>
+</html>

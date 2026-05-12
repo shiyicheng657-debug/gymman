@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>健身房会员管理系统</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/airline.css" />
+  <script>
+    (function () {
+      var path = window.location.pathname;
+      var lastSegment = path.substring(path.lastIndexOf('/') + 1);
+      var isDirectoryRequest = lastSegment && lastSegment.indexOf('.') === -1;
+      if (isDirectoryRequest && !path.endsWith('/')) {
+        window.location.replace(path + '/' + window.location.search + window.location.hash);
+      }
+    })();
+  </script>
+</head>
+
+<body>
+  <main class="container auth-container">
+    <h1>健身房会员管理系统</h1>
+    <p class="hint">请选择登录身份。管理员负责会员资料、课程与预约记录维护，会员可查询课程并管理自己的预约。</p>
+    <div class="role-grid">
+      <a class="role-card" href="AdminLogin.html">
+        <h2>管理员登录</h2>
+        <p>录入会员信息，浏览会员数据，处理课程预约记录。</p>
+      </a>
+      <a class="role-card" href="MemberLogin.html">
+        <h2>会员登录</h2>
+        <p>查询课程安排，查看预约记录，预约或取消课程。</p>
+      </a>
+    </div>
+  </main>
+</body>
+
+</html>

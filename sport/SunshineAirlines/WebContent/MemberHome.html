@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>会员菜单</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/airline.css" />
+  <script src="js/login.js"></script>
+  <script src="js/auth.js"></script>
+</head>
+
+<body>
+  <main class="container">
+    <div class="topbar">
+      <span id="userLabel"></span>
+      <button class="ghost-btn" onclick="logout()">退出登录</button>
+    </div>
+    <h1>会员功能菜单</h1>
+    <p class="hint">查看课程安排，管理自己的课程预约。</p>
+    <div class="menu card-menu">
+      <a class="menu-card" href="FlightScheduleManagement.html">查询健身课程</a>
+      <a class="menu-card" href="TicketStatistics.html">预约与取消课程</a>
+    </div>
+  </main>
+  <script>
+    initProtectedPage(['member']);
+  </script>
+</body>
+
+</html>
